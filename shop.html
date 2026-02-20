@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Collection | Al-Rayhan</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">Al-<span>Rayhan</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html" class="active">Shop</a></li>
+                    <li><a href="index.html#collections">Collections</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                </ul>
+                <div class="cart-icon" onclick="window.location.href='cart.html'">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">0</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container" style="padding: var(--spacing-xl) 0;">
+        <div class="section-title">
+            <h2>Our Collection</h2>
+            <p>Explore our exquisite range of Attars</p>
+        </div>
+
+        <!-- Simple Filter Buttons -->
+        <div class="filters" style="text-align: center; margin-bottom: var(--spacing-lg);">
+            <button class="btn" onclick="filterProducts('All')">All</button>
+            <button class="btn" onclick="filterProducts('Woody')">Woody</button>
+            <button class="btn" onclick="filterProducts('Floral')">Floral</button>
+            <button class="btn" onclick="filterProducts('Musk')">Musk</button>
+            <button class="btn" onclick="filterProducts('Oriental')">Oriental</button>
+        </div>
+
+        <div class="product-grid" id="shop-products">
+            <!-- Loaded via JS -->
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>Al-Rayhan</h3>
+                    <p>Premium perfumes and attars.</p>
+                </div>
+                <!-- ... footer links ... -->
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 Al-Rayhan Perfumes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+    <script>
+        // Inline script for shop-specific logic or could be moved to app.js
+        document.addEventListener('DOMContentLoaded', () => {
+            renderShopProducts(products); // Render all on load
+        });
+
+        function renderShopProducts(items) {
+            const grid = document.getElementById('shop-products');
+            if (!grid) return;
+
+            grid.innerHTML = items.map(product => `
+                <div class="product-card">
+                     <a href="product.html?id=${product.id}" style="text-decoration: none; color: inherit; display: block;">
+                        <div class="product-image-container">
+                            <img src="${product.image}" alt="${product.name}" class="product-image" onerror="this.src='https://placehold.co/300x300?text=Perfume'">
+                        </div>
+                        <div class="product-info">
+                            <div class="product-category">${product.category}</div>
+                            <h3 class="product-title">${product.name}</h3>
+                            <div class="product-price">$${product.price.toFixed(2)}</div>
+                        </div>
+                    </a>
+                    <div style="padding: 0 16px 16px; text-align: center;">
+                        <button class="btn" onclick="event.stopPropagation(); addToCart(${product.id})">Add to Cart</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterProducts(category) {
+            if (category === 'All') {
+                renderShopProducts(products);
+            } else {
+                const filtered = products.filter(p => p.category === category);
+                renderShopProducts(filtered);
+            }
+        }
+    </script>
+</body>
+
+</html>

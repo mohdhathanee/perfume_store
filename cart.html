@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta title="Shopping Cart | Al-Rayhan">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">Al-<span>Rayhan</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container" style="padding: var(--spacing-xl) 0; min-height: 60vh;">
+        <div class="section-title">
+            <h2>Your Shopping Cart</h2>
+        </div>
+
+        <div id="cart-items" style="max-width: 800px; margin: 0 auto;">
+            <!-- Cart items injected here -->
+        </div>
+
+        <div id="cart-summary"
+            style="max-width: 800px; margin: var(--spacing-lg) auto; text-align: right; border-top: 1px solid #eee; padding-top: var(--spacing-md);">
+            <!-- Total and button -->
+        </div>
+
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', renderCart);
+
+        function renderCart() {
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartSummary = document.getElementById('cart-summary');
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p style="text-align:center;">Your cart is empty.</p>';
+                cartSummary.innerHTML = '';
+                return;
+            }
+
+            cartItemsContainer.innerHTML = cart.map(item => `
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #eee;">
+                    <div style="display: flex; align-items: center;">
+                        <img src="${item.image}" style="width: 80px; height: 80px; object-fit: cover; margin-right: 20px;" onerror="this.src='https://placehold.co/80x80'">
+                        <div>
+                            <h4>${item.name}</h4>
+                            <p>${item.category}</p>
+                            <p>$${item.price.toFixed(2)} x ${item.quantity}</p>
+                        </div>
+                    </div>
+                    <div>
+                        <span style="font-weight: bold; margin-right: 20px;">$${(item.price * item.quantity).toFixed(2)}</span>
+                        <button class="btn" style="padding: 5px 10px; font-size: 0.8rem;" onclick="removeFromCart(${item.id})">Remove</button>
+                    </div>
+                </div>
+            `).join('');
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            cartSummary.innerHTML = `
+                <h3>Total: $${total.toFixed(2)}</h3>
+                <button class="btn btn-primary" style="margin-top: 20px;" onclick="alert('Proceeding to checkout...')">Checkout</button>
+            `;
+        }
+
+        function removeFromCart(id) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart = cart.filter(item => item.id !== id);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            renderCart();
+            updateCartIcon();
+        }
+    </script>
+</body>
+
+</html>
